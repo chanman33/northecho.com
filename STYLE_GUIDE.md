@@ -68,9 +68,9 @@ Warm paper, near-black text, deep harbor blue. Sky is a chart and decoration col
 | `--ne-paper` | `#F7F6F3` | `paper` | Page background | Text |
 | `--ne-white` | `#FFFFFF` | `white` | Cards, tables, fields | Full-page background |
 | `--ne-ink` | `#14161A` | `ink` | Body, table text, H2 and H3 | Full-page or section backgrounds |
-| `--ne-harbor` | `#1F4E79` | `harbor` | H1, links, buttons, wordmark, the short rule, footer | Large body-text blocks |
+| `--ne-harbor` | `#1F4E79` | `harbor` | H1, links, buttons, the short rule, footer | Large body-text blocks |
 | `--ne-harbor-deep` | `#16395A` | `harbor-deep` | Link and button hover | Backgrounds |
-| `--ne-sky` | `#6CABE0` | `sky` | Chart series, thin decorative accents | Text, links, buttons |
+| `--ne-sky` | `#6CABE0` | `sky` | The reflection in the logo, chart series, thin decorative accents | Text, links, buttons |
 | `--ne-stone` | `#E7E4DE` | `stone` | Callouts, table headers, secondary-button hover | Text |
 | `--ne-slate` | `#5F6368` | `slate` | Eyebrows, captions, metadata | Headings |
 | `--ne-rule` | `#D9D9D6` | `rule` | Borders, dividers, gridlines | Text |
@@ -124,7 +124,6 @@ Two weights only: regular (400) and bold (700).
 | Body | Calibri | 17px / 16px | 1.55 | Ink | Regular |
 | Caption | Calibri | 14px | 1.5 | Slate, or paper on the footer | Regular |
 | Nav link | Calibri | 15px | | Ink, harbor when active | Bold |
-| Wordmark | Georgia | 20px | 1 | Harbor, or paper on the footer | Bold |
 | Button | Calibri | 16px | | Paper on harbor, or harbor on a secondary button | Bold |
 | Stat, if added | Georgia | 40px / 32px | 1.1 | Harbor | Bold, tabular figures |
 
@@ -154,13 +153,15 @@ Documented exceptions: 72px header, 15px nav, 12px by 20px button padding, 2px r
 
 Paper background, 1px rule on the bottom, 72px tall, sticky, opaque. No blur and no transparency.
 
-Wordmark at the left, linking home. Links: Calibri bold 15px ink. Hover and current: harbor, with a 2px harbor underline, 3px offset. Research and Financing are hidden below 768px. Capacity stays visible and is the current item on `/capacity`.
+Horizontal color logo at the left, linking home, displayed at 32px tall. Links: Calibri bold 15px ink. Hover and current: harbor, with a 2px harbor underline, 3px offset. Research and Financing are hidden below 768px. Capacity stays visible and is the current item on `/capacity`.
 
 One primary button at the right, hidden below 768px.
 
-### Wordmark
+### Logo
 
-“North Echo” in Georgia bold, 20px. Harbor on paper. Paper on the harbor footer. No bar beside it, no tracked caps.
+Use the official SVG lockups. Do not retype the name in Georgia.
+
+The header uses the horizontal color file (`/header-logo-color.svg`) on paper: harbor-deep peak, sky reflection, ink wordmark. The footer uses the reversed file (`/header-logo-reversed.svg`) on harbor: white peak and wordmark, sky reflection. Display height is 32px, which stays above the 100px minimum width. Do not stretch it, recolor it, or substitute the wordmark-only file.
 
 ### Primary button
 
@@ -204,7 +205,7 @@ White background, 4px radius, 1px rule. Header row is stone with bold ink text. 
 
 ### Footer
 
-The one harbor band. Paper wordmark, paper links, paper caption. Links: Research, Financing, Capacity, and `invest@northecho.com` (underlined). Focus rings inside the footer are paper, so they stay visible on harbor.
+The one harbor band. Reversed horizontal logo, paper links, paper caption. Links: Research, Financing, Capacity, and `invest@northecho.com` (underlined). Focus rings inside the footer are paper, so they stay visible on harbor.
 
 Disclaimer, both pages, word for word:
 
@@ -212,7 +213,7 @@ Disclaimer, both pages, word for word:
 
 ### Icon
 
-The favicon is a harbor tile with “NE” in paper.
+The favicon is the color icon (`/favicon.svg`, with `/favicon.ico` for older browsers). Apple, Android, and maskable icons, `site.webmanifest`, and the 1200×630 Open Graph image are the web files from the logo package, served from the public root.
 
 ## 8. Pages and copy that must stay put
 
@@ -248,7 +249,8 @@ Tokens live once in `app/globals.css`. Tailwind names in `tailwind.config.ts` po
 | Homepage | `app/page.tsx`, `components/home/CapitalView.tsx` |
 | Capacity page | `app/capacity/page.tsx`, `components/home/CapacityView.tsx` |
 | Header and footer | `components/home/SiteHome.tsx` |
-| Buttons, wordmark, cards, form, carousel | `components/ui/` |
+| Buttons, logo, cards, form, carousel | `components/ui/` |
+| Header, footer, favicon, and social images | `public/header-logo-color.svg`, `public/header-logo-reversed.svg`, `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png`, `public/site.webmanifest`, `public/og-image-1200x630.png` |
 
 Title template: `%s · North Echo`. The homepage title is absolute: “North Echo.”
 

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/Button";
-import { Wordmark } from "@/components/ui/Wordmark";
+import { Logo } from "@/components/ui/Logo";
 
 const navLink =
   "text-[15px] font-bold text-ink no-underline decoration-harbor decoration-2 underline-offset-[3px] hover:text-harbor hover:underline";
@@ -20,8 +20,8 @@ export function SiteHome({
     <main className="flex min-h-screen flex-col bg-paper">
       <header className="sticky top-0 z-20 h-[72px] border-b border-rule bg-paper">
         <div className="mx-auto flex h-full max-w-container items-center gap-6 px-6">
-          <a href="/" className="no-underline">
-            <Wordmark />
+          <a href="/" className="inline-flex shrink-0 items-center no-underline">
+            <Logo />
           </a>
           <nav className="ml-auto flex items-center gap-6 md:gap-8" aria-label="Primary">
             <a href="/#research" className={`${navLink} hidden md:inline`}>
@@ -47,8 +47,8 @@ export function SiteHome({
       <footer className="bg-harbor text-paper">
         <div className="mx-auto flex max-w-container flex-col gap-6 px-6 py-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <a href="/" className="no-underline">
-              <Wordmark tone="paper" />
+            <a href="/" className="inline-flex shrink-0 items-center no-underline">
+              <Logo variant="reversed" />
             </a>
             <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
               <a href="/#research" className={footerLink}>
