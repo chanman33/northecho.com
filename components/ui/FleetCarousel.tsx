@@ -90,8 +90,10 @@ export function FleetCarousel() {
               type="button"
               aria-current={i === index ? "true" : undefined}
               onClick={() => go(i)}
-              className={`text-label font-bold uppercase transition-colors ${
-                i === index ? "text-accent" : "text-ink-faint hover:text-ink"
+              className={`text-[15px] font-bold decoration-2 underline-offset-[3px] transition-colors ${
+                i === index
+                  ? "text-harbor underline"
+                  : "text-ink hover:text-harbor hover:underline"
               }`}
             >
               {fleet.short}
@@ -103,7 +105,7 @@ export function FleetCarousel() {
             type="button"
             aria-label="Previous fleet"
             onClick={() => go(index - 1)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-canvas-border bg-canvas-panel text-ink transition-colors hover:border-accent/40 hover:text-accent"
+            className="inline-flex h-8 w-8 items-center justify-center rounded border border-harbor bg-transparent text-harbor transition-colors hover:bg-stone"
           >
             <Chevron direction="left" />
           </button>
@@ -111,7 +113,7 @@ export function FleetCarousel() {
             type="button"
             aria-label="Next fleet"
             onClick={() => go(index + 1)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-canvas-border bg-canvas-panel text-ink transition-colors hover:border-accent/40 hover:text-accent"
+            className="inline-flex h-8 w-8 items-center justify-center rounded border border-harbor bg-transparent text-harbor transition-colors hover:bg-stone"
           >
             <Chevron direction="right" />
           </button>
@@ -133,13 +135,11 @@ export function FleetCarousel() {
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${fleets.length}`}
           >
-            <div className="flex flex-col gap-5 rounded-card border border-canvas-border bg-canvas-panel p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 md:px-6">
+            <div className="flex flex-col gap-6 rounded border border-rule bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <div className="label-dim">{fleet.kicker}</div>
-                <h3 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-ink">
-                  {fleet.name}
-                </h3>
-                <p className="mt-2 text-sm font-bold tabular-nums text-ink">{fleet.detail}</p>
+                <div className="eyebrow">{fleet.kicker}</div>
+                <h3 className="mt-2">{fleet.name}</h3>
+                <p className="mt-2 font-bold tabular-nums">{fleet.detail}</p>
               </div>
               <Button
                 type="button"

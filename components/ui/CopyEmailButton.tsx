@@ -58,7 +58,7 @@ export function CopyEmailButton({
       <span
         role="status"
         aria-live="polite"
-        className={`pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-canvas-border bg-canvas-panel px-3 py-1.5 text-xs font-semibold text-ink transition-all duration-150 ${
+        className={`pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-rule bg-white px-4 py-2 text-caption font-bold text-ink shadow-float transition-opacity duration-150 ${
           copied ? "opacity-100" : "translate-y-1 opacity-0"
         }`}
       >

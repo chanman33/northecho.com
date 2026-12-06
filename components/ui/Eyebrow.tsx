@@ -1,11 +1,8 @@
 export function Eyebrow({
   children,
-  tone = "accent",
 }: {
   children: React.ReactNode;
   tone?: "accent" | "dim";
 }) {
-  return (
-    <span className={tone === "dim" ? "label-dim" : "label"}>{children}</span>
-  );
+  return <span className="eyebrow">{children}</span>;
 }

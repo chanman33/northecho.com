@@ -6,6 +6,9 @@ import { PLATFORM_EVENT, fleets, quantityLabel } from "@/components/ui/fleets";
 
 const TO = "compute@northecho.com";
 
+const fieldClass =
+  "w-full rounded border border-rule bg-white px-4 py-2 text-ink focus:border-harbor";
+
 export function CapacityForm() {
   const [ready, setReady] = useState(false);
   const [platform, setPlatform] = useState("");
@@ -41,19 +44,17 @@ export function CapacityForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto mt-10 max-w-xl text-left">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="mt-8 max-w-prose">
+      <div className="grid gap-6 sm:grid-cols-2">
         <label className="block sm:col-span-2">
-          <span className="label-dim mb-2 block">Platform</span>
+          <span className="mb-2 block text-caption font-bold text-ink">Platform</span>
           <select
             required
             id="capacity-platform"
             name="platform"
             value={platform}
             onChange={(event) => setPlatform(event.target.value)}
-            className={`w-full rounded-md border border-canvas-border bg-canvas px-3 py-2.5 text-sm outline-none focus:border-accent/60 ${
-              platform ? "text-ink" : "text-ink-faint"
-            }`}
+            className={`${fieldClass} ${platform ? "text-ink" : "text-slate"}`}
           >
             <option value="" disabled>
               Select a platform
@@ -66,41 +67,41 @@ export function CapacityForm() {
           </select>
         </label>
         <label className="block">
-          <span className="label-dim mb-2 block">Name</span>
+          <span className="mb-2 block text-caption font-bold text-ink">Name</span>
           <input
             required
             name="name"
             autoComplete="name"
-            className="w-full rounded-md border border-canvas-border bg-canvas px-3 py-2.5 text-sm text-ink outline-none focus:border-accent/60"
+            className={fieldClass}
           />
         </label>
         <label className="block">
-          <span className="label-dim mb-2 block">Work email</span>
+          <span className="mb-2 block text-caption font-bold text-ink">Work email</span>
           <input
             required
             type="email"
             name="email"
             autoComplete="email"
-            className="w-full rounded-md border border-canvas-border bg-canvas px-3 py-2.5 text-sm text-ink outline-none focus:border-accent/60"
+            className={fieldClass}
           />
         </label>
         <label className="block sm:col-span-2">
-          <span className="label-dim mb-2 block">{quantityLabel(platform)}</span>
+          <span className="mb-2 block text-caption font-bold text-ink">{quantityLabel(platform)}</span>
           <input
             required
             type="number"
             min={1}
             name="quantity"
             inputMode="numeric"
-            className="w-full rounded-md border border-canvas-border bg-canvas px-3 py-2.5 text-sm text-ink outline-none focus:border-accent/60"
+            className={`${fieldClass} tabular-nums`}
           />
         </label>
         <label className="block sm:col-span-2">
-          <span className="label-dim mb-2 block">Other details and requirements</span>
+          <span className="mb-2 block text-caption font-bold text-ink">Other details and requirements</span>
           <textarea
             name="details"
             rows={4}
-            className="w-full resize-y rounded-md border border-canvas-border bg-canvas px-3 py-2.5 text-sm text-ink outline-none focus:border-accent/60"
+            className={`${fieldClass} resize-y`}
           />
         </label>
       </div>
@@ -109,7 +110,7 @@ export function CapacityForm() {
           Request capacity
         </button>
         {ready && (
-          <p className="text-sm text-ink-soft" role="status">
+          <p className="text-caption text-slate" role="status">
             Opening a message to {TO}
           </p>
         )}

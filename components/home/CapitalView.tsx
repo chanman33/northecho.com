@@ -1,108 +1,90 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
-import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { Button } from "@/components/ui/Button";
 
-const CAPITAL_EMAIL = "invest@northecho.com";
+const EMAIL = "invest@northecho.com";
+const MAILTO = `mailto:${EMAIL}`;
 
-const offers = [
+const areas = [
   {
-    id: "invest",
-    index: "01",
-    title: "Invest",
-    claim: "Equity alongside the operator.",
-    copy: "We invest beside teams already running production fleets. We underwrite the GPUs, the power, and the customer book, then hold the position with you.",
-    who: "Operators with a fleet in service and the next deployment in view.",
+    title: "Equity and co-investment",
+    copy: "We invest alongside partners in the computer hardware and infrastructure that powers AI.",
   },
   {
-    id: "lend",
-    index: "02",
-    title: "Lend",
-    claim: "Credit secured by deployed hardware.",
-    copy: "Asset-backed financing against GPUs in service and contracted offtake. We size advance rates and tenor to the useful life of the hardware and the length of the customer contract.",
-    who: "Operators with hardware deployed and revenue under contract.",
+    title: "Private credit",
+    copy: "We arrange loans backed by that hardware and the rental income it earns.",
   },
   {
-    id: "advise",
-    index: "03",
-    title: "Advise",
-    claim: "A financeable structure for the next cluster.",
-    copy: "We design the capital stack for your next build: the equity, the debt facility, and the offtake terms that make it bankable.",
-    who: "Operators planning the cluster after this one.",
+    title: "Advisory",
+    copy: "We help investors and companies that buy or sell computing power with pricing, sourcing and financing.",
   },
 ] as const;
+
+function Rule() {
+  return <div aria-hidden="true" className="mb-4 h-0.5 w-10 bg-harbor" />;
+}
 
 export function CapitalView() {
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55rem_30rem_at_88%_-15%,rgba(108,171,224,0.14),transparent_62%)]" />
-        <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
-          <Eyebrow>Capital for neoclouds</Eyebrow>
-          <div className="mt-7 max-w-3xl">
-            <Headline pre="Capital for GPU fleets." />
+      <section>
+        <div className="mx-auto max-w-container px-6 py-24 md:py-32">
+          <Rule />
+          <Eyebrow>Investment firm</Eyebrow>
+          <div className="mt-6 max-w-prose">
+            <Headline pre="Financing for the compute infrastructure behind AI." />
           </div>
-          <p className="mt-8 max-w-measure text-base leading-relaxed text-ink-soft">
-            North Echo provides equity, credit, and capital structure to neocloud
-            operators. We underwrite the hardware, the power, and the customer
-            contracts. You keep the fleet and the customer relationships.
+          <p className="mt-8 max-w-prose text-lg leading-[1.55] md:text-xl">
+            North Echo is an investment firm focused on the compute infrastructure behind AI. We
+            work across three areas.
           </p>
-          <div className="mt-10">
-            <CopyEmailButton email={CAPITAL_EMAIL}>Start a conversation</CopyEmailButton>
+          <div className="mt-12">
+            <Button href={MAILTO}>Start a conversation</Button>
           </div>
-          <p className="mt-8 max-w-measure text-base leading-relaxed text-ink-soft">
-            We underwrite three things: secured power, ready data center capacity,
-            and contracted revenue.
-          </p>
         </div>
       </section>
 
-      <section id="ways" className="border-t border-canvas-border">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <h2 className="max-w-3xl text-3xl font-bold tracking-[-0.02em] text-ink">
-            Three ways to work with us.
-          </h2>
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            {offers.map((offer) => (
-              <article
-                key={offer.id}
-                id={offer.id}
-                className="flex scroll-mt-24 flex-col rounded-card border border-canvas-border bg-canvas-panel p-6 md:p-7"
-              >
-                <div className="label">
-                  <span>{offer.index}</span>
-                  <span aria-hidden="true" className="px-2 text-accent/50">
-                    ·
-                  </span>
-                  <span>{offer.title}</span>
-                </div>
-                <h3 className="mt-4 text-xl font-bold tracking-[-0.02em] text-ink">
-                  {offer.claim}
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed text-ink-soft">{offer.copy}</p>
-                <p className="mt-auto pt-6 text-sm leading-relaxed text-ink-soft">
-                  <span className="font-semibold text-ink">Built for: </span>
-                  {offer.who}
-                </p>
-              </article>
+      <section id="financing" className="scroll-mt-[72px] border-t border-rule">
+        <div className="mx-auto max-w-container px-6 py-16 md:py-24">
+          <Rule />
+          <Eyebrow>Three areas</Eyebrow>
+          <h2 className="mt-6 max-w-prose">Equity, credit, and advisory.</h2>
+          <div className="mt-12 max-w-prose border-t border-rule">
+            {areas.map((area) => (
+              <div key={area.title} className="border-b border-rule py-8">
+                <h3>{area.title}</h3>
+                <p className="mt-4">{area.copy}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="capital-next" className="scroll-mt-24 border-t border-canvas-border">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <div className="rounded-band border border-canvas-border bg-canvas-panel px-6 py-12 text-center md:px-12 md:py-14">
-            <Eyebrow>Next step</Eyebrow>
-            <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-bold tracking-[-0.02em] text-ink md:text-4xl">
-              Start with the fleet you already run.
-            </h2>
-            <p className="mx-auto mt-5 max-w-measure text-base leading-relaxed text-ink-soft">
-              Tell us what&apos;s deployed and what&apos;s next. We&apos;ll come back with the
-              right mix of equity, credit, or structure.
-            </p>
-            <div className="mt-10 flex justify-center">
-              <CopyEmailButton email={CAPITAL_EMAIL}>Start a conversation</CopyEmailButton>
+      <section id="research" className="scroll-mt-[72px] border-t border-rule">
+        <div className="mx-auto max-w-container px-6 py-16 md:py-24">
+          <div className="max-w-prose rounded border-l-4 border-harbor bg-stone px-6 py-12">
+            <Rule />
+            <Eyebrow>Monthly research</Eyebrow>
+            <h2 className="mt-6">State of Compute</h2>
+            <p className="mt-6">A monthly report on compute infrastructure and how it is financed.</p>
+            <div className="mt-12">
+              <Button href={`${MAILTO}?subject=State%20of%20Compute`}>Request the report</Button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="next" className="scroll-mt-[72px] border-t border-rule">
+        <div className="mx-auto max-w-container px-6 py-16 md:py-24">
+          <Rule />
+          <Eyebrow>Next step</Eyebrow>
+          <h2 className="mt-6 max-w-prose">Tell us which area you want to discuss.</h2>
+          <p className="mt-6 max-w-prose">Equity, private credit, or advisory.</p>
+          <div className="mt-12 flex flex-wrap items-center gap-6">
+            <Button href={MAILTO}>Start a conversation</Button>
+            <a href={MAILTO} className="underline">
+              {EMAIL}
+            </a>
           </div>
         </div>
       </section>

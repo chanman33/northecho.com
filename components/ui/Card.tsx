@@ -8,14 +8,10 @@ export function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-card border border-canvas-border bg-canvas-panel p-6">
-      {eyebrow && <div className="label-dim mb-3">{eyebrow}</div>}
-      {title && (
-        <h3 className="mb-2 text-lg font-bold tracking-[-0.01em] text-ink">
-          {title}
-        </h3>
-      )}
-      <div className="text-sm leading-relaxed text-ink-soft">{children}</div>
+    <div className="rounded border border-rule bg-white p-6">
+      {eyebrow && <div className="eyebrow mb-4">{eyebrow}</div>}
+      {title && <h3 className="mb-4">{title}</h3>}
+      <div>{children}</div>
     </div>
   );
 }

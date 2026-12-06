@@ -6,12 +6,12 @@ export function DataTable({
   rows: (string | number)[][];
 }) {
   return (
-    <div className="overflow-hidden rounded-card border border-canvas-border bg-canvas-panel">
-      <table className="w-full border-collapse text-sm">
+    <div className="overflow-hidden rounded border border-rule bg-white">
+      <table className="w-full border-collapse">
         <thead>
-          <tr className="border-b border-canvas-border">
+          <tr className="bg-stone">
             {columns.map((c) => (
-              <th key={c} className="label-dim px-5 py-4 text-left">
+              <th key={c} className="px-6 py-4 text-left font-bold text-ink">
                 {c}
               </th>
             ))}
@@ -19,11 +19,11 @@ export function DataTable({
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i} className="border-b border-canvas-divider last:border-0">
+            <tr key={i} className="border-t border-rule">
               {row.map((cell, j) => (
                 <td
                   key={j}
-                  className="px-5 py-4 tabular-nums text-ink-muted first:font-bold first:text-ink"
+                  className="px-6 py-4 text-right tabular-nums text-ink first:text-left first:font-bold"
                 >
                   {cell}
                 </td>

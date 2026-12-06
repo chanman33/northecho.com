@@ -1,142 +1,76 @@
-"use client";
-
-import { useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Wordmark } from "@/components/ui/Wordmark";
 
-type Audience = "capacity" | "capital";
+const navLink =
+  "text-[15px] font-bold text-ink no-underline decoration-harbor decoration-2 underline-offset-[3px] hover:text-harbor hover:underline";
 
-const capitalNav = [
-  { href: "#invest", label: "Invest" },
-  { href: "#lend", label: "Lend" },
-  { href: "#advise", label: "Advise" },
-];
+const navLinkActive =
+  "text-[15px] font-bold text-harbor underline decoration-harbor decoration-2 underline-offset-[3px]";
 
-const capacityNav = [
-  { href: "#hardware", label: "Hardware" },
-  { href: "#deployments", label: "Deployments" },
-  { href: "#capacity", label: "Capacity" },
-];
+const footerLink = "text-caption text-paper no-underline hover:underline";
 
 export function SiteHome({
-  capacity,
-  capital,
+  active,
+  children,
 }: {
-  capacity: React.ReactNode;
-  capital: React.ReactNode;
+  active?: "capacity";
+  children: React.ReactNode;
 }) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const audience: Audience = searchParams.get("audience") === "capital" ? "capital" : "capacity";
-
-  useEffect(() => {
-    if (window.location.hash) return;
-    window.scrollTo({ top: 0 });
-  }, [audience]);
-
-  function select(next: Audience) {
-    const params = new URLSearchParams(searchParams.toString());
-    if (next === "capital") params.set("audience", "capital");
-    else params.delete("audience");
-    const query = params.toString();
-    router.replace(query ? `/?${query}` : "/", { scroll: false });
-  }
-
-  const nav = audience === "capital" ? capitalNav : capacityNav;
-
   return (
-    <main className="min-h-screen bg-canvas">
-      <header className="border-b border-canvas-border">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-5">
-          <div className="flex flex-1 items-center justify-between gap-6 md:flex-none md:justify-start md:gap-10">
-          <Wordmark />
-          <div
-            role="tablist"
-            aria-label="Audience"
-            className="flex items-center gap-4 sm:gap-6"
-          >
-            <AudienceTab
-              selected={audience === "capacity"}
-              controls="capacity-view"
-              onSelect={() => select("capacity")}
-            >
+    <main className="flex min-h-screen flex-col bg-paper">
+      <header className="sticky top-0 z-20 h-[72px] border-b border-rule bg-paper">
+        <div className="mx-auto flex h-full max-w-container items-center gap-6 px-6">
+          <a href="/" className="no-underline">
+            <Wordmark />
+          </a>
+          <nav className="ml-auto flex items-center gap-6 md:gap-8" aria-label="Primary">
+            <a href="/#research" className={`${navLink} hidden md:inline`}>
+              Research
+            </a>
+            <a href="/#financing" className={`${navLink} hidden md:inline`}>
+              Financing
+            </a>
+            <a href="/capacity" className={active === "capacity" ? navLinkActive : navLink}>
               Capacity
-            </AudienceTab>
-            <AudienceTab
-              selected={audience === "capital"}
-              controls="capital-view"
-              onSelect={() => select("capital")}
-            >
-              Capital
-            </AudienceTab>
-          </div>
-          </div>
-          <nav className="ml-auto hidden items-center gap-8 text-label font-bold uppercase text-ink-faint lg:flex">
-            {nav.map((item) => (
-              <a key={item.href} href={item.href} className="transition-colors hover:text-accent">
-                {item.label}
-              </a>
-            ))}
+            </a>
           </nav>
           <div className="hidden md:block">
-            {audience === "capital" ? (
-              <Button href="#capital-next" variant="secondary">
-                Start a conversation
-              </Button>
+            {active === "capacity" ? (
+              <Button href="#capacity">Request capacity</Button>
             ) : (
-              <Button href="#capacity" variant="secondary">
-                Request capacity
-              </Button>
+              <Button href="mailto:invest@northecho.com">Start a conversation</Button>
             )}
           </div>
         </div>
       </header>
-
-      <div
-        id={audience === "capital" ? "capital-view" : "capacity-view"}
-        role="tabpanel"
-      >
-        {audience === "capital" ? capital : capacity}
-      </div>
-
-      <footer className="border-t border-canvas-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 md:flex-row md:items-center md:justify-between">
-          <span className="label-dim shrink-0">
-            {audience === "capital" ? "North Echo · Capital for neoclouds" : "North Echo"}
-          </span>
-          {audience === "capacity" && (
-            <span className="label-legal">Operations and financing</span>
-          )}
+      <div className="flex-1">{children}</div>
+      <footer className="bg-harbor text-paper">
+        <div className="mx-auto flex max-w-container flex-col gap-6 px-6 py-12">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <a href="/" className="no-underline">
+              <Wordmark tone="paper" />
+            </a>
+            <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
+              <a href="/#research" className={footerLink}>
+                Research
+              </a>
+              <a href="/#financing" className={footerLink}>
+                Financing
+              </a>
+              <a href="/capacity" className={footerLink}>
+                Capacity
+              </a>
+              <a href="mailto:invest@northecho.com" className={`${footerLink} underline`}>
+                invest@northecho.com
+              </a>
+            </nav>
+          </div>
+          <p className="max-w-prose text-caption text-paper">
+            North Echo is an investment firm focused on the compute infrastructure behind AI.
+            Nothing on this site is an offer to sell securities, or a commitment to lend.
+          </p>
         </div>
       </footer>
     </main>
-  );
-}
-
-function AudienceTab({
-  selected,
-  controls,
-  onSelect,
-  children,
-}: {
-  selected: boolean;
-  controls: string;
-  onSelect: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={selected}
-      aria-controls={controls}
-      onClick={onSelect}
-      className={`text-label font-bold uppercase transition-colors ${
-        selected ? "text-accent" : "text-ink-muted hover:text-ink"
-      }`}
-    >
-      {children}
-    </button>
   );
 }
