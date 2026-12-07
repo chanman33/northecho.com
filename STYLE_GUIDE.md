@@ -34,7 +34,7 @@ Do not invent figures, dates, charts, or a reply-time promise. If a number is no
 
 | Route | Role | Primary action |
 | --- | --- | --- |
-| `/` | Financing firm: three areas, the monthly report, a conversation | Start a conversation, `mailto:invest@northecho.com` |
+| `/` | Financing firm: three areas, the monthly report, a conversation | Start a conversation, `mailto:research@northecho.com` |
 | `/capacity` | Dedicated compute, original copy, current visual system | Reserve capacity, then the request form. Header button: Request capacity |
 | `/?audience=capacity` | Redirects to `/capacity` | |
 | `/?audience=capital` | Stays on `/` | |
@@ -44,7 +44,7 @@ Homepage sections, in order:
 1. Hero. Eyebrow “Investment firm.” Headline “Financing for the compute infrastructure behind AI.” The firm sentence. One button. No email address in the hero.
 2. Financing (`#financing`). Eyebrow “Three areas.” Heading “Equity, credit, and advisory.” The three descriptions, stacked, separated by rules.
 3. Research (`#research`). A stone callout. Eyebrow “Monthly research.” Heading “State of Compute.” “A monthly report on compute infrastructure and how it is financed.” Button: Request the report.
-4. Next step (`#next`). “Tell us which area you want to discuss.” The button again, and here the address `invest@northecho.com` is visible.
+4. Next step (`#next`). “Tell us which area you want to discuss.” The button again, and here the address `research@northecho.com` is visible.
 
 Capacity page sections, in order:
 
@@ -205,7 +205,7 @@ White background, 4px radius, 1px rule. Header row is stone with bold ink text. 
 
 ### Footer
 
-The one harbor band. Reversed horizontal logo, paper links, paper caption. Links: Research, Financing, Capacity, and `invest@northecho.com` (underlined). Focus rings inside the footer are paper, so they stay visible on harbor.
+The one harbor band. Reversed horizontal logo, paper links, paper caption. Links: Research, Financing, Capacity, and `research@northecho.com` (underlined). Focus rings inside the footer are paper, so they stay visible on harbor.
 
 Disclaimer, both pages, word for word:
 
@@ -234,7 +234,7 @@ Capacity copy that must stay:
 
 Emails:
 
-- Financing and the report: `invest@northecho.com`. Visible at the bottom of the homepage and in the footer. Not in the hero.
+- Financing and the report: `research@northecho.com`. Visible at the bottom of the homepage and in the footer. Not in the hero.
 - Capacity requests: `compute@northecho.com`, inside the form’s mailto.
 
 ## 9. Implementation

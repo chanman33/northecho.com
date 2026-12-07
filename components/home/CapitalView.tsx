@@ -2,7 +2,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Headline } from "@/components/ui/Headline";
 import { Button } from "@/components/ui/Button";
 
-const EMAIL = "invest@northecho.com";
+const EMAIL = "research@northecho.com";
 const MAILTO = `mailto:${EMAIL}`;
 
 const areas = [

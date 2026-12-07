@@ -38,7 +38,7 @@ export function SiteHome({
             {active === "capacity" ? (
               <Button href="#capacity">Request capacity</Button>
             ) : (
-              <Button href="mailto:invest@northecho.com">Start a conversation</Button>
+              <Button href="mailto:research@northecho.com">Start a conversation</Button>
             )}
           </div>
         </div>
@@ -60,8 +60,8 @@ export function SiteHome({
               <a href="/capacity" className={footerLink}>
                 Capacity
               </a>
-              <a href="mailto:invest@northecho.com" className={`${footerLink} underline`}>
-                invest@northecho.com
+              <a href="mailto:research@northecho.com" className={`${footerLink} underline`}>
+                research@northecho.com
               </a>
             </nav>
           </div>
