@@ -213,7 +213,7 @@ Disclaimer, both pages, word for word:
 
 ### Icon
 
-The favicon is the color icon (`/favicon.svg`, with `/favicon.ico` for older browsers). Apple, Android, and maskable icons, `site.webmanifest`, and the 1200×630 Open Graph image are the web files from the logo package, served from the public root.
+The favicon is the color icon (`/favicon.svg`, with `/favicon.ico` for older browsers). Apple, Android, and maskable icons, `site.webmanifest`, and the 1200×630 Open Graph image are the web files from `public/North_Echo_Logo_Package/02_Web`, copied to the public root so the manifest paths stay stable. The rest of that package is the master set for print, social, and decks.
 
 ## 8. Pages and copy that must stay put
 
@@ -251,6 +251,7 @@ Tokens live once in `app/globals.css`. Tailwind names in `tailwind.config.ts` po
 | Header and footer | `components/home/SiteHome.tsx` |
 | Buttons, logo, cards, form, carousel | `components/ui/` |
 | Header, footer, favicon, and social images | `public/header-logo-color.svg`, `public/header-logo-reversed.svg`, `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png`, `public/site.webmanifest`, `public/og-image-1200x630.png` |
+| Master logo package | `public/North_Echo_Logo_Package/` |
 
 Title template: `%s · North Echo`. The homepage title is absolute: “North Echo.”
 
