@@ -35,8 +35,8 @@ export function CapitalView() {
             <Headline pre="Financing for the compute infrastructure behind AI." />
           </div>
           <p className="mt-8 max-w-prose text-lg leading-[1.55] md:text-xl">
-            North Echo is an investment firm focused on the compute infrastructure behind AI. We
-            work across three areas.
+            North Echo is an investment firm focused on digital infrastructure. We work across
+            three areas.
           </p>
           <div className="mt-12">
             <Button href={MAILTO}>Start a conversation</Button>

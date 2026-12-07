@@ -66,7 +66,7 @@ export function SiteHome({
             </nav>
           </div>
           <p className="max-w-prose text-caption text-paper">
-            North Echo is an investment firm focused on the compute infrastructure behind AI.
+            North Echo is an investment firm focused on digital infrastructure.
             Nothing on this site is an offer to sell securities, or a commitment to lend.
           </p>
         </div>

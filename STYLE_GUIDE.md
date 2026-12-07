@@ -209,7 +209,7 @@ The one harbor band. Reversed horizontal logo, paper links, paper caption. Links
 
 Disclaimer, both pages, word for word:
 
-> North Echo is an investment firm focused on the compute infrastructure behind AI. Nothing on this site is an offer to sell securities, or a commitment to lend.
+> North Echo is an investment firm focused on digital infrastructure. Nothing on this site is an offer to sell securities, or a commitment to lend.
 
 ### Icon
 
